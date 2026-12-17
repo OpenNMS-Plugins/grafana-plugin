@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { alarmDataRowSelector } from '../constants'
 import { DataFrame } from '@grafana/data'
 import { AlarmTableControlState } from '../AlarmTableTypes'
 import { getAlarmIdsForRows } from '../AlarmTableHelper'
@@ -6,7 +7,7 @@ import { getAlarmIdsForRows } from '../AlarmTableHelper'
 export const useAlarmTableRowHighlighter = (state: AlarmTableControlState, table: React.RefObject<HTMLDivElement | null>, frame: DataFrame) => {
 
     useEffect(() => {
-        const rows = table.current?.querySelectorAll('.table-body div[role="row"]')
+        const rows = table.current?.querySelectorAll(alarmDataRowSelector)
         
         // if previous sibling is not clicked, or first item in entry, select-start
         // if previous sibling is clicked, and next sibling is clicked, select-continue

@@ -12,7 +12,6 @@ export const getAlarmIdColumnIndex = (frame: DataFrame) => {
 
 // given an array of row elements (divs in the Alarm Table), return the alarmIds 
 // associated with the rows, in row order
-// rows can be generated via something like: table.current?.querySelectorAll('.table-body div[role="row"]')
 export const getAlarmIdsForRows = (rows: Element[], frame: DataFrame) => {
     return rows.map(row => getAlarmIdFromRow(row, frame))
 }

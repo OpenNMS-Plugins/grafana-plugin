@@ -1,5 +1,6 @@
 import { renderHook, act } from '@testing-library/react'
 import { DataFrame } from '@grafana/data'
+import { alarmDataRowSelector } from '../../panels/alarm-table/constants'
 import { useAlarm } from '../../panels/alarm-table/hooks/useAlarm'
 import { useAlarmTableSelection } from '../../panels/alarm-table/hooks/useAlarmTableSelection'
 import { getAlarmIdFromRow, getAlarmIdsForRows } from '../../panels/alarm-table/AlarmTableHelper'
@@ -75,6 +76,21 @@ describe('useAlarmTableSelection :: multi-row selection', () => {
   const rows = [rowWithIdText('101'), rowWithIdText('102'), rowWithIdText('103')]
   const click = (shiftKey = false) => ({ shiftKey, ctrlKey: false, detail: 1 }) as MouseEvent
   const table = document.createElement('div')
+
+  it.each(['cell', 'gridcell'])('selects the complete range across %s rows', (role) => {
+    const wrapper = document.createElement('div')
+    wrapper.innerHTML = `
+      <div role="row"><div role="columnheader">ID</div></div>
+      ${[101, 102, 103].map(id => `<div role="row"><div role="${role}">${id}</div></div>`).join('')}
+    `
+    const dataRows = Array.from(wrapper.querySelectorAll(alarmDataRowSelector))
+    expect(getAlarmIdsForRows(dataRows, frame)).toEqual([101, 102, 103])
+
+    const { result } = renderHook(() => useAlarmTableSelection(jest.fn()))
+    act(() => { result.current.rowClicked(wrapper, 101, click(), dataRows, frame) })
+    act(() => { result.current.rowClicked(wrapper, 103, click(true), dataRows, frame) })
+    expect(result.current.alarmControlState.selectedAlarmIds).toEqual(new Set([101, 102, 103]))
+  })
 
   it('should solo the clicked alarm on a plain click', () => {
     const { result } = renderHook(() => useAlarmTableSelection(jest.fn()))

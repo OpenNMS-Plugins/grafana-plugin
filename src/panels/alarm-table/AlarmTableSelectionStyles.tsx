@@ -1,4 +1,5 @@
 import React from 'react'
+import { alarmDataRowSelector } from './constants'
 
 export const AlarmTableSelectionStyles = () => {
     return (
@@ -70,26 +71,23 @@ export const AlarmTableSelectionStyles = () => {
                             border:1px solid transparent;
                             padding-bottom:1px;
                         }
-                        .table-body div[role="row"]:hover {
+                        .alarm-table-wrapper ${alarmDataRowSelector}:hover {
                             background-color:rgb(1, 33, 137);
                         }
-                        .table-body div[role="row"]:last-child {
-                            border-bottom:1px solid transparent;
-                        }
-                        .table-body div[role="row"]:last-child {
+                        .alarm-table-wrapper ${alarmDataRowSelector}:last-child {
                             border-bottom:1px solid transparent;
                         }
 
-                        .table-body div[role="row"].select-start {
+                        .alarm-table-wrapper ${alarmDataRowSelector}.select-start {
                             border-top:1px dashed white;
                             border-right:1px dashed white;
                             border-left:1px dashed white;
                         }
-                        .table-body div[role="row"].select-continue {
+                        .alarm-table-wrapper ${alarmDataRowSelector}.select-continue {
                             border-right:1px dashed white;
                             border-left:1px dashed white;
                         }
-                        .table-body div[role="row"].select-end {
+                        .alarm-table-wrapper ${alarmDataRowSelector}.select-end {
                             border-bottom:1px dashed white;
                             border-right:1px dashed white;
                             border-left:1px dashed white;

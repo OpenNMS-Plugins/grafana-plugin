@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { alarmDataRowSelector } from './constants'
 import { AppEvents, DataFrame, PanelProps } from '@grafana/data'
 import { getAppEvents } from '@grafana/runtime'
 import { ContextMenu, Modal, Pagination, Tab, TabContent, Table, TabsBar } from '@grafana/ui'
@@ -92,7 +93,7 @@ export const AlarmTableControl: React.FC<PanelProps<AlarmTableControlProps>> = (
         e.preventDefault()
 
         // get the visible row elements
-        const rows = table.current?.querySelectorAll('.table-body div[role="row"]')
+        const rows = table.current?.querySelectorAll(alarmDataRowSelector)
 
         if (table.current && alarmId >= 0) {
             rowClicked(table.current, alarmId, e, rows ? Array.from(rows) : [] as Element[], filteredPropsRef.current, true)
@@ -102,17 +103,12 @@ export const AlarmTableControl: React.FC<PanelProps<AlarmTableControlProps>> = (
         setMenuOpen(() => true)
     }
 
-    const addClassToTableBody = () => {
-        const headerGroup = table.current?.querySelector('div[role="rowgroup"] + div')
-        headerGroup?.classList.add('table-body')
-    }
-
     const onTableClicked = (e: Event) => {
       const alarmId = getAlarmIdFromCell(e.target as HTMLElement, filteredPropsRef.current)
 
       if (table.current && alarmId > 0) {
         // user clicked on a row, toggle selection
-        const rows = table?.current?.querySelectorAll('.table-body div[role="row"]')
+        const rows = table?.current?.querySelectorAll(alarmDataRowSelector)
         rowClicked(table.current, alarmId, e as MouseEvent, rows ? Array.from(rows) : [] as Element[], filteredPropsRef.current, false)
       } else {
         // user clicked on table background, clear all selections
@@ -182,10 +178,6 @@ export const AlarmTableControl: React.FC<PanelProps<AlarmTableControlProps>> = (
 
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [table?.current])
-
-    useEffect(() => {
-        addClassToTableBody()
-    }, [menu, menuOpen, rowClicked, filteredPropState])
 
     return (
         <div className={
