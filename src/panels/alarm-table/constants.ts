@@ -1,3 +1,5 @@
+export const alarmDataRowSelector = '[role="row"]:has(> [role="cell"], > [role="gridcell"])'
+
 export const fontSizeOptions = [
     { label: '80%', value: 0 },
     { label: '90%', value: 1 },
